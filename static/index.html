@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="carbon-theme.css">
+<link rel="stylesheet" href="style.css">
+<!-- Offizielle Carbon Web Components (IBM-CDN) -->
+<script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.68.0/dropdown.min.js"></script>
+<script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.68.0/tree-view.min.js"></script>
+<script type="module" src="https://1.www.s81c.com/common/carbon/web-components/version/v2.68.0/overflow-menu.min.js"></script>
+<script>
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<header class="shell-header">
+  <button class="hdr-icon menu-btn" id="menu-btn" type="button" aria-label="Navigation öffnen" aria-expanded="false">
+    <svg viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16"/></svg>
+  </button>
+  <a class="hdr-name" href="#workstation">Nordhafen&nbsp;<b>Asset Monitor</b></a>
+  <div class="hdr-live" id="live" title="Daten werden alle 2 Sekunden aktualisiert"><i></i><span>Verbinde …</span></div>
+  <button class="hdr-icon" id="theme-btn" type="button" aria-label="Farbschema wechseln" title="Hell / Dunkel">
+    <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" class="fill"/></svg>
+  </button>
+</header>
+
+<nav class="side-nav" id="side-nav" aria-label="Navigation">
+  <div class="nav-scroll">
+    <div class="nav-title" id="types-title">Asset-Typen</div>
+    <ul id="type-nav" aria-labelledby="types-title"></ul>
+    <div class="tree-head">
+      <span class="nav-title" id="tree-title">Standorte</span>
+      <cds-overflow-menu id="loc-menu" size="sm" align="bottom-end">
+        <svg slot="icon" class="cds--overflow-menu__icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="24" r="2"/></svg>
+        <span slot="tooltip-content">Ordner verwalten</span>
+        <cds-overflow-menu-body id="loc-menu-body" flipped>
+          <cds-overflow-menu-item id="m-new-site">Neuer Standort</cds-overflow-menu-item>
+          <cds-overflow-menu-item id="m-new-dept">Neue Abteilung</cds-overflow-menu-item>
+          <cds-overflow-menu-item id="m-rename">Umbenennen</cds-overflow-menu-item>
+          <cds-overflow-menu-item id="m-move">Verschieben</cds-overflow-menu-item>
+          <cds-overflow-menu-item id="m-lock">Sperren</cds-overflow-menu-item>
+          <cds-overflow-menu-item id="m-lock-all">Alles sperren</cds-overflow-menu-item>
+          <cds-overflow-menu-item id="m-unlock-all">Alles entsperren</cds-overflow-menu-item>
+          <cds-overflow-menu-item id="m-delete" danger divider>Löschen</cds-overflow-menu-item>
+        </cds-overflow-menu-body>
+      </cds-overflow-menu>
+    </div>
+    <cds-tree-view id="loc-tree" label="Standorte" hide-label aria-labelledby="tree-title"></cds-tree-view>
+  </div>
+  <div class="nav-foot">
+    <div>Server-Zeit</div>
+    <div class="mono" id="server-time">—</div>
+  </div>
+</nav>
+
+<main class="content">
+  <nav class="breadcrumb" id="crumbs" aria-label="Pfad"></nav>
+  <div class="page-head">
+    <h1 id="page-title">Workstations</h1>
+    <p id="page-sub">Live-Zustand aller Arbeitsplatzrechner. Der eigene Rechner wird mit echten Messwerten angezeigt, alle anderen Geräte sind Beispieldaten.</p>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+  <div id="notifications"></div>
+
+  <section class="table-container" aria-labelledby="tbl-title">
+    <div class="table-header">
+      <div>
+        <h2 id="tbl-title">Inventar</h2>
+        <p id="tbl-desc">—</p>
+      </div>
+    </div>
+    <div class="toolbar cds--layer-two">
+      <div class="search">
+        <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+        <input id="search" type="search" placeholder="Name, Benutzer, Standort oder IP" aria-label="Assets durchsuchen">
+      </div>
+      <cds-dropdown id="status-dd" class="dd-toolbar" size="lg" value="all" label="Alle Status" aria-label="Status filtern">
+        <cds-dropdown-item value="all">Alle Status</cds-dropdown-item>
+        <cds-dropdown-item value="ok">In Ordnung</cds-dropdown-item>
+        <cds-dropdown-item value="issues">Warnung oder kritisch</cds-dropdown-item>
+        <cds-dropdown-item value="warning">Warnung</cds-dropdown-item>
+        <cds-dropdown-item value="critical">Kritisch</cds-dropdown-item>
+        <cds-dropdown-item value="offline">Offline</cds-dropdown-item>
+      </cds-dropdown>
+      <button class="btn btn-primary" id="add-btn" type="button">Asset hinzufügen <svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></button>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col"><button type="button" data-sort="name">Name<svg class="arrow" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></th>
+            <th scope="col"><button type="button" data-sort="status">Status<svg class="arrow" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></th>
+            <th class="col-type" scope="col"><button type="button" data-sort="type">Typ<svg class="arrow" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></th>
+            <th scope="col"><button type="button" data-sort="owner">Benutzer<svg class="arrow" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></th>
+            <th scope="col"><button type="button" data-sort="location">Standort<svg class="arrow" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></th>
+            <th class="num" scope="col"><button type="button" data-sort="cpu">CPU<svg class="arrow" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></th>
+            <th class="num" scope="col"><button type="button" data-sort="mem">RAM<svg class="arrow" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></th>
+            <th class="num" scope="col"><button type="button" data-sort="disk">Disk<svg class="arrow" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></th>
+            <th scope="col"><button type="button" data-sort="uptime_s">Laufzeit<svg class="arrow" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="table-foot" id="table-foot"></div>
+  </section>
+</main>
+
+<!-- Detail-Panel -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="panel" id="panel" aria-labelledby="p-name" hidden>
+  <div class="panel-head">
+    <div>
+      <div class="eyebrow" id="p-type">Workstation</div>
+      <h2 id="p-name">—</h2>
+      <div id="p-status"></div>
+    </div>
+    <button class="hdr-icon close" id="panel-close" type="button" aria-label="Details schließen"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </div>
+  <div class="panel-body" id="panel-body">
+    <section class="sect" id="p-issues-sect" hidden><h3>Meldungen</h3><ul class="issues" id="p-issues"></ul></section>
+    <section class="sect"><h3>Auslastung</h3><div class="gauges" id="p-gauges"></div></section>
+    <section class="sect chart" aria-labelledby="c-title">
+      <div class="c-head">
+        <h3 id="c-title">Verlauf</h3>
+        <div class="switcher" role="group" aria-label="Zeitraum">
+          <button type="button" data-range="60" aria-pressed="false">1 Min</button>
+          <button type="button" data-range="300" aria-pressed="true">5 Min</button>
+          <button type="button" data-range="900" aria-pressed="false">15 Min</button>
+        </div>
+      </div>
+      <div class="c-legend" role="group" aria-label="Datenreihen ein- oder ausblenden">
+        <button type="button" data-series="cpu" aria-pressed="true"><i class="key s-cpu"></i>CPU</button>
+        <button type="button" data-series="mem" aria-pressed="true"><i class="key s-mem"></i>RAM</button>
+      </div>
+      <div class="c-wrap" id="c-wrap" tabindex="0" aria-describedby="c-help">
+        <svg id="c-svg" viewBox="0 0 448 208" aria-hidden="true"></svg>
+        <div class="c-tip" id="c-tip" hidden></div>
+      </div>
+      <p class="sr" id="c-help">Pfeiltasten links und rechts wählen einen Messpunkt, Pos1 und Ende springen an den Anfang oder das Ende, Escape hebt die Auswahl auf.</p>
+      <p class="sr" id="c-live" aria-live="polite"></p>
+      <div class="c-stats" id="c-stats"></div>
+    </section>
+    <section class="sect"><h3>Gerät</h3><dl class="specs" id="p-specs"></dl></section>
+  </div>
+  <div class="panel-foot">
+    <span class="panel-note" id="p-note"></span>
+    <button class="btn btn-danger-ghost" id="p-delete" type="button">Asset entfernen</button>
+    <button class="btn btn-secondary" id="p-move" type="button">Verschieben</button>
+    <button class="btn btn-primary" id="p-edit" type="button">Bearbeiten</button>
+  </div>
+</aside>
+
+<!-- Modal: Asset hinzufügen / bearbeiten -->
+<div class="modal-bg" id="modal" hidden>
+  <form class="modal" id="add-form" role="dialog" aria-modal="true" aria-labelledby="m-title" novalidate>
+    <div class="modal-head">
+      <div class="eyebrow">Inventar</div>
+      <h2 id="m-title">Asset hinzufügen</h2>
+      <button class="hdr-icon close" type="button" data-close aria-label="Schließen"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <div class="modal-body cds--layer-two">
+      <div class="grid2">
+        <div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><div class="input-wrap"><input id="f-name" name="name" type="text" placeholder="WS-HH-0170" autocomplete="off" aria-describedby="f-name-err" required aria-required="true" maxlength="40"><svg class="invalid-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4.5M8 11v.5"/></svg></div><div class="field-error" id="f-name-err"></div></div>
+        <div class="field"><label id="f-type-label">Typ <span class="req" aria-hidden="true">*</span></label><cds-dropdown id="type-dd" aria-label="Typ, Pflichtfeld" label="Typ wählen" value="Workstation">
+          <cds-dropdown-item value="Workstation">Workstation</cds-dropdown-item>
+          <cds-dropdown-item value="Laptop">Laptop</cds-dropdown-item>
+          <cds-dropdown-item value="Server">Server</cds-dropdown-item>
+          <cds-dropdown-item value="Thin Client">Thin Client</cds-dropdown-item>
+          <cds-dropdown-item value="Drucker">Drucker</cds-dropdown-item>
+          <cds-dropdown-item value="Netzwerk">Netzwerk</cds-dropdown-item>
+        </cds-dropdown><input type="hidden" id="f-type" name="type" value="Workstation"><div class="field-error" id="f-type-err"></div></div>
+        <div class="field"><label id="f-site-label">Standort</label><cds-dropdown id="site-dd" aria-label="Standort" label="Standort wählen" value="__none"></cds-dropdown><input type="hidden" id="f-site" name="site"><div class="field-error" id="f-site-err"></div></div>
+        <div class="field"><label id="f-dept-label">Abteilung</label><cds-dropdown id="dept-dd" aria-label="Abteilung" label="Abteilung wählen" value="__none"></cds-dropdown><input type="hidden" id="f-dept" name="dept"><div class="field-error" id="f-dept-err"></div></div>
+        <div class="field"><label for="f-owner">Benutzer</label><div class="input-wrap"><input id="f-owner" name="owner" type="text" placeholder="Vor- und Nachname" autocomplete="off" aria-describedby="f-owner-err"><svg class="invalid-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4.5M8 11v.5"/></svg></div><div class="field-error" id="f-owner-err"></div></div>
+        <div class="field"><label for="f-ip">IP-Adresse</label><div class="input-wrap"><input id="f-ip" name="ip" type="text" placeholder="10.12.4.170" autocomplete="off" aria-describedby="f-ip-err"><svg class="invalid-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4.5M8 11v.5"/></svg></div><div class="field-error" id="f-ip-err"></div></div>
+        <div class="field"><label for="f-os">Betriebssystem</label><div class="input-wrap"><input id="f-os" name="os" type="text" placeholder="Windows 11 Pro 24H2" autocomplete="off" aria-describedby="f-os-err"><svg class="invalid-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4.5M8 11v.5"/></svg></div><div class="field-error" id="f-os-err"></div></div>
+        <div class="field"><label for="f-cpu">Prozessor</label><div class="input-wrap"><input id="f-cpu" name="cpu_model" type="text" placeholder="Intel Core i7-14700" autocomplete="off" aria-describedby="f-cpu-err"><svg class="invalid-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4.5M8 11v.5"/></svg></div><div class="field-error" id="f-cpu-err"></div></div>
+        <div class="field"><label for="f-ram">RAM (GB) <span class="req" aria-hidden="true">*</span></label><div class="input-wrap"><input id="f-ram" name="ram_gb" type="number" placeholder="32" autocomplete="off" aria-describedby="f-ram-err" required aria-required="true" min="1" step="1" inputmode="numeric"><svg class="invalid-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4.5M8 11v.5"/></svg></div><div class="field-error" id="f-ram-err"></div></div>
+        <div class="field"><label for="f-disk">Speicher (GB) <span class="req" aria-hidden="true">*</span></label><div class="input-wrap"><input id="f-disk" name="disk_gb" type="number" placeholder="1024" autocomplete="off" aria-describedby="f-disk-err" required aria-required="true" min="1" step="1" inputmode="numeric"><svg class="invalid-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4.5M8 11v.5"/></svg></div><div class="field-error" id="f-disk-err"></div></div>
+        <div class="field span2"><label for="f-serial">Seriennummer</label><div class="input-wrap"><input id="f-serial" name="serial" type="text" placeholder="CZC4211KX7" autocomplete="off" aria-describedby="f-serial-err"><svg class="invalid-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4.5M8 11v.5"/></svg></div><div class="field-error" id="f-serial-err"></div></div>
+      </div>
+      <div class="form-error" id="form-error" role="alert"></div>
+    </div>
+    <div class="modal-foot">
+      <span class="req-hint"><span class="req" aria-hidden="true">*</span> Pflichtfeld</span>
+      <button class="btn btn-secondary" type="button" data-close>Abbrechen</button>
+      <button class="btn btn-primary" type="submit" id="m-submit">Hinzufügen</button>
+    </div>
+  </form>
+</div>
+
+<!-- Modal: Ordner anlegen / umbenennen / löschen -->
+<div class="modal-bg" id="folder-modal" hidden>
+  <form class="modal modal-sm" id="folder-form" role="dialog" aria-modal="true" aria-labelledby="fm-title" novalidate>
+    <div class="modal-head">
+      <div class="eyebrow" id="fm-eyebrow">Standorte</div>
+      <h2 id="fm-title">Neuer Standort</h2>
+      <button class="hdr-icon close" type="button" data-fclose aria-label="Schließen"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <div class="modal-body cds--layer-two">
+      <p class="fm-text" id="fm-text"></p>
+      <div class="field" id="fm-name-field"><label for="fm-name">Name <span class="req" aria-hidden="true">*</span></label><div class="input-wrap"><input id="fm-name" name="name" maxlength="40" autocomplete="off" required aria-required="true" aria-describedby="fm-name-err"><svg class="invalid-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4.5M8 11v.5"/></svg></div><div class="field-error" id="fm-name-err"></div></div>
+      <div class="field" id="fm-target-field" hidden><label id="fm-target-label">Geräte verschieben nach</label><cds-dropdown id="target-dd" aria-label="Geräte verschieben nach" label="Ziel wählen" value="__none"></cds-dropdown></div>
+      <div class="form-error" id="fm-error" role="alert"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-fclose>Abbrechen</button>
+      <button class="btn btn-primary" type="submit" id="fm-submit">Anlegen</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

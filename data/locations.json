@@ -1,0 +1,64 @@
+{
+  "sites": [
+    {
+      "name": "asdasd",
+      "depts": [
+        "asf"
+      ],
+      "locked": false,
+      "locked_depts": []
+    },
+    {
+      "name": "Bremen",
+      "depts": [
+        "Halle 2",
+        "Lagerleitung"
+      ],
+      "locked": false,
+      "locked_depts": []
+    },
+    {
+      "name": "Hamburg",
+      "depts": [
+        "Buchhaltung",
+        "Disposition",
+        "IT",
+        "Lagerplanung",
+        "Rechenzentrum"
+      ],
+      "locked": false,
+      "locked_depts": []
+    },
+    {
+      "name": "Köln",
+      "depts": [
+        "Kundenservice"
+      ],
+      "locked": false,
+      "locked_depts": []
+    },
+    {
+      "name": "Leipzig",
+      "depts": [
+        "Disposition",
+        "Versand"
+      ],
+      "locked": false,
+      "locked_depts": []
+    },
+    {
+      "name": "Lokal",
+      "depts": [],
+      "locked": false,
+      "locked_depts": []
+    },
+    {
+      "name": "München",
+      "depts": [
+        "Vertrieb"
+      ],
+      "locked": false,
+      "locked_depts": []
+    }
+  ]
+}

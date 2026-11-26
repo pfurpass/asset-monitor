@@ -1,0 +1,315 @@
+[
+  {
+    "id": "ws-hh-0142",
+    "name": "WS-HH-0142",
+    "type": "Workstation",
+    "owner": "Jana Petersen",
+    "location": "Hamburg · Disposition",
+    "os": "Windows 11 Pro 24H2",
+    "ip": "10.12.4.142",
+    "cpu_model": "Intel Core i7-14700 · 28 Threads",
+    "ram_gb": 32,
+    "disk_gb": 1024,
+    "serial": "CZC4211KX7",
+    "online": true,
+    "profile": {
+      "cpu": 22,
+      "mem": 58,
+      "disk": 61
+    }
+  },
+  {
+    "id": "ws-hh-0157",
+    "name": "WS-HH-0157",
+    "type": "Workstation",
+    "owner": "Mehmet Aydın",
+    "location": "Hamburg · Disposition",
+    "os": "Windows 11 Pro 24H2",
+    "ip": "10.12.4.157",
+    "cpu_model": "Intel Core i7-14700 · 28 Threads",
+    "ram_gb": 32,
+    "disk_gb": 1024,
+    "serial": "CZC4211KY2",
+    "online": true,
+    "profile": {
+      "cpu": 31,
+      "mem": 64,
+      "disk": 93.4
+    }
+  },
+  {
+    "id": "ws-hh-0163",
+    "name": "WS-HH-0163",
+    "type": "Workstation",
+    "owner": "Lena Schröder",
+    "location": "Hamburg · Buchhaltung",
+    "os": "Windows 11 Pro 23H2",
+    "ip": "10.12.5.63",
+    "cpu_model": "Intel Core i5-13500 · 20 Threads",
+    "ram_gb": 16,
+    "disk_gb": 512,
+    "serial": "CZC3389LM1",
+    "online": true,
+    "profile": {
+      "cpu": 14,
+      "mem": 94,
+      "disk": 72
+    }
+  },
+  {
+    "id": "ws-hb-0021",
+    "name": "WS-HB-0021",
+    "type": "Workstation",
+    "owner": "Tobias Brandt",
+    "location": "Bremen · Lagerleitung",
+    "os": "Windows 11 Pro 24H2",
+    "ip": "10.14.2.21",
+    "cpu_model": "AMD Ryzen 7 7700 · 16 Threads",
+    "ram_gb": 32,
+    "disk_gb": 1024,
+    "serial": "MXL4102PQ8",
+    "online": true,
+    "profile": {
+      "cpu": 18,
+      "mem": 47,
+      "disk": 44
+    }
+  },
+  {
+    "id": "ws-l-0088",
+    "name": "WS-L-0088",
+    "type": "Workstation",
+    "owner": "Sophie Krause",
+    "location": "Leipzig · Disposition",
+    "os": "Windows 11 Pro 24H2",
+    "ip": "10.16.3.88",
+    "cpu_model": "Intel Core i7-13700 · 24 Threads",
+    "ram_gb": 32,
+    "disk_gb": 512,
+    "serial": "CZC3398RT4",
+    "online": true,
+    "profile": {
+      "cpu": 27,
+      "mem": 55,
+      "disk": 98.1
+    }
+  },
+  {
+    "id": "ws-l-0091",
+    "name": "WS-L-0091",
+    "type": "Workstation",
+    "owner": "Felix Wagner",
+    "location": "Leipzig · Disposition",
+    "os": "Windows 11 Pro 23H2",
+    "ip": "10.16.3.91",
+    "cpu_model": "Intel Core i7-13700 · 24 Threads",
+    "ram_gb": 32,
+    "disk_gb": 512,
+    "serial": "CZC3398RT9",
+    "online": false,
+    "profile": {
+      "cpu": 0,
+      "mem": 0,
+      "disk": 66
+    }
+  },
+  {
+    "id": "ws-cad-0003",
+    "name": "WS-CAD-0003",
+    "type": "Workstation",
+    "owner": "Anna Lindqvist",
+    "location": "Hamburg · Lagerplanung",
+    "os": "Ubuntu 24.04 LTS",
+    "ip": "10.12.8.3",
+    "cpu_model": "AMD Threadripper 7960X · 48 Threads",
+    "ram_gb": 128,
+    "disk_gb": 4096,
+    "serial": "WS7960-0003",
+    "online": true,
+    "profile": {
+      "cpu": 62,
+      "mem": 71,
+      "disk": 58
+    }
+  },
+  {
+    "id": "ws-k-0034",
+    "name": "WS-K-0034",
+    "type": "Workstation",
+    "owner": "David Okafor",
+    "location": "Köln · Kundenservice",
+    "os": "Windows 11 Pro 24H2",
+    "ip": "10.18.1.34",
+    "cpu_model": "Intel Core i5-14500 · 20 Threads",
+    "ram_gb": 16,
+    "disk_gb": 512,
+    "serial": "CZC4407AB3",
+    "online": true,
+    "profile": {
+      "cpu": 12,
+      "mem": 61,
+      "disk": 39
+    }
+  },
+  {
+    "id": "nb-m-0012",
+    "name": "NB-M-0012",
+    "type": "Laptop",
+    "owner": "Clara Huber",
+    "location": "München · Vertrieb",
+    "os": "Windows 11 Pro 24H2",
+    "ip": "10.20.9.12",
+    "cpu_model": "Intel Core Ultra 7 155U · 14 Threads",
+    "ram_gb": 16,
+    "disk_gb": 512,
+    "serial": "5CG4120XYZ",
+    "online": true,
+    "profile": {
+      "cpu": 16,
+      "mem": 68,
+      "disk": 52
+    }
+  },
+  {
+    "id": "nb-hh-0207",
+    "name": "NB-HH-0207",
+    "type": "Laptop",
+    "owner": "Jonas Meyer",
+    "location": "Hamburg · IT",
+    "os": "macOS 15 Sequoia",
+    "ip": "10.12.9.207",
+    "cpu_model": "Apple M3 Pro · 12 Kerne",
+    "ram_gb": 36,
+    "disk_gb": 1024,
+    "serial": "C02XM3PRO7",
+    "online": true,
+    "profile": {
+      "cpu": 24,
+      "mem": 74,
+      "disk": 63
+    }
+  },
+  {
+    "id": "srv-hh-db01",
+    "name": "SRV-HH-DB01",
+    "type": "Server",
+    "owner": "IT-Betrieb",
+    "location": "Hamburg · Rechenzentrum",
+    "os": "Debian 12",
+    "ip": "10.12.0.21",
+    "cpu_model": "AMD EPYC 9354 · 64 Threads",
+    "ram_gb": 512,
+    "disk_gb": 15360,
+    "serial": "SRV9354-01",
+    "online": true,
+    "profile": {
+      "cpu": 48,
+      "mem": 81,
+      "disk": 76
+    }
+  },
+  {
+    "id": "srv-hh-app02",
+    "name": "SRV-HH-APP02",
+    "type": "Server",
+    "owner": "IT-Betrieb",
+    "location": "Hamburg · Rechenzentrum",
+    "os": "Ubuntu 24.04 LTS",
+    "ip": "10.12.0.32",
+    "cpu_model": "Intel Xeon Gold 6430 · 64 Threads",
+    "ram_gb": 256,
+    "disk_gb": 3840,
+    "serial": "SRV6430-02",
+    "online": true,
+    "profile": {
+      "cpu": 37,
+      "mem": 66,
+      "disk": 54
+    }
+  },
+  {
+    "id": "tc-hb-0110",
+    "name": "TC-HB-0110",
+    "type": "Thin Client",
+    "owner": "Halle 2 · Wareneingang",
+    "location": "Bremen · Halle 2",
+    "os": "IGEL OS 12",
+    "ip": "10.14.7.110",
+    "cpu_model": "Intel Celeron J6412 · 4 Threads",
+    "ram_gb": 8,
+    "disk_gb": 64,
+    "serial": "IG12-0110",
+    "online": true,
+    "profile": {
+      "cpu": 9,
+      "mem": 42,
+      "disk": 35
+    }
+  },
+  {
+    "id": "prn-l-0004",
+    "name": "PRN-L-0004",
+    "type": "Drucker",
+    "owner": "Leipzig · Versand",
+    "location": "Leipzig · Versand",
+    "os": "Firmware 4.11",
+    "ip": "10.16.6.4",
+    "cpu_model": "—",
+    "ram_gb": 1,
+    "disk_gb": 8,
+    "serial": "ZT411-0004",
+    "online": false,
+    "profile": {
+      "cpu": 0,
+      "mem": 0,
+      "disk": 20
+    }
+  },
+  {
+    "id": "sw-hh-core1",
+    "name": "SW-HH-CORE1",
+    "type": "Netzwerk",
+    "owner": "IT-Betrieb",
+    "location": "Hamburg · Rechenzentrum",
+    "os": "Switch OS 9.3",
+    "ip": "10.12.0.2",
+    "cpu_model": "ARM · 4 Kerne",
+    "ram_gb": 8,
+    "disk_gb": 32,
+    "serial": "CORE1-HH",
+    "online": true,
+    "profile": {
+      "cpu": 11,
+      "mem": 38,
+      "disk": 22
+    }
+  },
+  {
+    "id": "asd",
+    "name": "asd",
+    "type": "Workstation",
+    "owner": "—",
+    "location": "—",
+    "os": "—",
+    "ip": "—",
+    "cpu_model": "—",
+    "ram_gb": 32,
+    "disk_gb": 1024,
+    "serial": "—",
+    "online": true
+  },
+  {
+    "id": "asf",
+    "name": "asf",
+    "type": "Workstation",
+    "owner": "—",
+    "location": "—",
+    "os": "—",
+    "ip": "—",
+    "cpu_model": "—",
+    "serial": "—",
+    "ram_gb": 32,
+    "disk_gb": 1024,
+    "online": true
+  }
+]
